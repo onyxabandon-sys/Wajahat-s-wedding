@@ -95,7 +95,7 @@ export const templates: Template[] = [
     description:
       "Modern navy blue with elegant typography and refined aesthetics.",
     video: "/royal-majesty.mp4",
-    revealDelay: 5000,
+    revealDelay: 4000,
     theme: {
       accent: "#3A5E8A",
       accentLight: "#7D93AB",
@@ -125,7 +125,7 @@ export const templates: Template[] = [
     description:
       "Warm rose gold with luxurious cinematic motion storytelling.",
     video: "/rose-gold-blush.mp4",
-    revealDelay: 5000,
+    revealDelay: 4000,
     theme: {
       accent: "#8B5436",
       accentLight: "#B87A5E",
@@ -158,7 +158,7 @@ export const templates: Template[] = [
     description:
       "Elegant olive sage with warm cream tones and refined sophistication.",
     video: "/royal-grace.mp4",
-    revealDelay: 6500,
+    revealDelay: 4000,
     theme: {
       accent: "#5A5D3D",
       accentLight: "#8A7A4E",
