@@ -11,8 +11,8 @@ import { WaveDivider } from "../components/index";
 const WEDDING = {
   groomName: "Tabish",
   groomFull: "Tabish Dehlvi",
-  brideName: "Laiba",
-  brideFull: "Laiba Akram",
+  // brideName: "Laiba",
+  brideFull: "Daughter of Mohammed Akram",
   date: "2026-11-28",
   dateFormatted: "November 28, 2026",
   time: "7:30 PM",
@@ -238,7 +238,7 @@ export default function Home() {
                   templateDescription={tmpl.description}
                   videoUrl={tmpl.video}
                   groomName={user.groom.name}
-                  brideName={user.bride.name}
+                  // brideName={user.bride.name}
                   weddingDate={WEDDING.dateFormatted}
                 />
               </motion.div>
@@ -263,7 +263,8 @@ export default function Home() {
             marginBottom: 4,
           }}
         >
-          With love, {WEDDING.groomName} &amp; {WEDDING.brideName}
+          {/* With love, {WEDDING.groomName} &amp; {WEDDING.brideName} */}
+          With love and blessings
         </p>
         <p
           style={{
@@ -287,7 +288,7 @@ function InvitationCard({
   templateDescription,
   videoUrl,
   groomName,
-  brideName,
+  // brideName,
   weddingDate,
   theme,
 }: {
@@ -296,7 +297,7 @@ function InvitationCard({
   templateDescription: string;
   videoUrl: string;
   groomName: string;
-  brideName: string;
+  // brideName: string;
   weddingDate: string;
   theme: NonNullable<ReturnType<typeof getTemplate>>["theme"];
 }) {
@@ -375,7 +376,8 @@ function InvitationCard({
                 textShadow: "0 2px 8px rgba(0,0,0,0.7)",
               }}
             >
-              {groomName} &amp; {brideName}
+              {/* {groomName} &amp; {brideName} */}
+              {groomName}
             </p>
             <p
               style={{
