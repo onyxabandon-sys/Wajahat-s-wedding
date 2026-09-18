@@ -9,7 +9,7 @@ export const users: InvitationData[] = [
       fatherName: "Aslam Dehlvi",
     },
     bride: {
-      name: "Laiba Akram",
+      name: "Daughter of",
       fatherName: "Mohammed Akram",
     },
     tagline: "Request the honour of your presence",
@@ -45,7 +45,7 @@ export const users: InvitationData[] = [
       },
     ],
     message:
-      "We are honored to welcome you to the Wedding ceremony of Tabish & Laiba As they begin their journey together in faith and love, we thank you for being part of this blessed occasion",
+      "We are honored to welcome you to the Wedding ceremony of Tabish. As they begin their journey with in faith and love, we thank you for being part of this blessed occasion",
     transportation:
       "Shuttle service will be available from the city center to the venue. Pickup point: Central Station at 3:30 PM.",
     giftMessage:
@@ -68,7 +68,7 @@ export const users: InvitationData[] = [
       fatherName: "Aslam Dehlvi",
     },
     bride: {
-      name: "Laiba Akram",
+      name: "Daughter of",
       fatherName: "Mohammed Akram",
     },
     tagline: "Request the honour of your presence",
@@ -104,7 +104,7 @@ export const users: InvitationData[] = [
       },
     ],
     message:
-      "We are honored to welcome you to the Wedding ceremony of Tabish & Laiba As they begin their journey together in faith and love, we thank you for being part of this blessed occasion",
+      "We are honored to welcome you to the Wedding ceremony of Tabish. As they begin their journey with in faith and love, we thank you for being part of this blessed occasion",
     transportation:
       "Shuttle service will be available from the city center to the venue. Pickup point: Central Station at 3:30 PM.",
     giftMessage:
@@ -127,7 +127,7 @@ export const users: InvitationData[] = [
       fatherName: "Aslam Dehlvi",
     },
     bride: {
-      name: "Laiba Akram",
+      name: "Daughter of",
       fatherName: "Mohammed Akram",
     },
     tagline: "Request the honour of your presence",
@@ -163,7 +163,7 @@ export const users: InvitationData[] = [
       },
     ],
     message:
-      "We are honored to welcome you to the Wedding ceremony of Tabish & Laiba As they begin their journey together in faith and love, we thank you for being part of this blessed occasion",
+      "We are honored to welcome you to the Wedding ceremony of Tabish. As they begin their journey with in faith and love, we thank you for being part of this blessed occasion",
     transportation:
       "Shuttle service will be available from the city center to the venue. Pickup point: Central Station at 3:30 PM.",
     giftMessage:
@@ -186,7 +186,7 @@ export const users: InvitationData[] = [
       fatherName: "Aslam Dehlvi",
     },
     bride: {
-      name: "Laiba Akram",
+      name: "Daughter of",
       fatherName: "Mohammed Akram",
     },
     tagline: "Request the honour of your presence",
@@ -222,7 +222,7 @@ export const users: InvitationData[] = [
       },
     ],
     message:
-      "We are honored to welcome you to the Wedding ceremony of Tabish & Laiba As they begin their journey together in faith and love, we thank you for being part of this blessed occasion",
+      "We are honored to welcome you to the Wedding ceremony of Tabish. As they begin their journey with in faith and love, we thank you for being part of this blessed occasion",
     transportation:
       "Shuttle service will be available from the city center to the venue. Pickup point: Central Station at 3:30 PM.",
     giftMessage:
@@ -245,7 +245,7 @@ export const users: InvitationData[] = [
       fatherName: "Aslam Dehlvi",
     },
     bride: {
-      name: "Laiba Akram",
+      name: "Daughter of",
       fatherName: "Mohammed Akram",
     },
     tagline: "Request the honour of your presence",
@@ -281,7 +281,7 @@ export const users: InvitationData[] = [
       },
     ],
     message:
-      "We are honored to welcome you to the Wedding ceremony of Tabish & Laiba As they begin their journey together in faith and love, we thank you for being part of this blessed occasion",
+      "We are honored to welcome you to the Wedding ceremony of Tabish. As they begin their journey with in faith and love, we thank you for being part of this blessed occasion",
     transportation:
       "Shuttle service will be available from the city center to the venue. Pickup point: Central Station at 3:30 PM.",
     giftMessage:
@@ -304,7 +304,7 @@ export const users: InvitationData[] = [
       fatherName: "Aslam Dehlvi",
     },
     bride: {
-      name: "Laiba Akram",
+      name: "Daughter of",
       fatherName: "Mohammed Akram",
     },
     tagline: "Request the honour of your presence",
@@ -340,7 +340,7 @@ export const users: InvitationData[] = [
       },
     ],
     message:
-      "We are honored to welcome you to the Wedding ceremony of Tabish & Laiba As they begin their journey together in faith and love, we thank you for being part of this blessed occasion",
+      "We are honored to welcome you to the Wedding ceremony of Tabish. As they begin their journey with in faith and love, we thank you for being part of this blessed occasion",
     transportation:
       "Shuttle service will be available from the city center to the venue. Pickup point: Central Station at 3:30 PM.",
     giftMessage:

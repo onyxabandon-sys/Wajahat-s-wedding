@@ -529,7 +529,7 @@ export function CoupleNamesHero({
           animate={{ opacity: show ? 0.95 : 0 }}
           transition={{ delay: 1.2, duration: 1 }}
         >
-          Daughter of {brideFatherName}
+          {brideFatherName}
         </motion.p>
       )}
 
