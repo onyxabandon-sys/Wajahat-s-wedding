@@ -168,6 +168,7 @@ export default function WeddingInvitation({
 }) {
   const video = useRef<HTMLVideoElement>(null);
   const eventCard = useRef<HTMLDivElement>(null);
+  const clueHeading = useRef<HTMLHeadingElement>(null);
   const reduce = useReducedMotion();
   const [introReady, setIntroReady] = useState(false);
   const [muted, setMuted] = useState(true);
@@ -218,6 +219,24 @@ export default function WeddingInvitation({
     }
   }
 
+  async function toggleMusic() {
+    if (!muted) {
+      setMuted(true);
+      return;
+    }
+    const element = video.current;
+    if (!element) return;
+    element.muted = false;
+    try {
+      if (element.ended) element.currentTime = 0;
+      if (element.paused) await element.play();
+      setMuted(false);
+    } catch {
+      element.muted = true;
+      setMuted(true);
+    }
+  }
+
   const enter = {
     initial: { opacity: 0, y: 22 },
     whileInView: { opacity: 1, y: 0 },
@@ -245,6 +264,7 @@ export default function WeddingInvitation({
             onEnded={() => {
               setIntroReady(true);
               setPlaying(false);
+              setMuted(true);
             }}
             onError={() => {
               setIntroReady(true);
@@ -258,7 +278,7 @@ export default function WeddingInvitation({
           <div className="film-controls">
             <button
               type="button"
-              onClick={() => setMuted(!muted)}
+              onClick={toggleMusic}
               aria-label={muted ? "Turn on music" : "Mute music"}
             >
               {muted ? <VolumeX {...iconProps} /> : <Volume2 {...iconProps} />}
@@ -363,6 +383,11 @@ export default function WeddingInvitation({
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -24 }}
                   transition={{ duration: 0.3 }}
+                  aria-labelledby="clue-title"
+                  onAnimationComplete={() => {
+                    if (step > 0)
+                      clueHeading.current?.focus({ preventScroll: true });
+                  }}
                 >
                   <div className="wax-seal" aria-hidden="true">
                     <ClueIcon {...iconProps} size={30} />
@@ -376,7 +401,9 @@ export default function WeddingInvitation({
                     ))}
                   </div>
                   <p className="eyebrow">Clue {step + 1} of 3</p>
-                  <h3>{clues[step].title}</h3>
+                  <h3 id="clue-title" ref={clueHeading} tabIndex={-1}>
+                    {clues[step].title}
+                  </h3>
                   <p className="clue-text">{clues[step].clue}</p>
                   <div className="clue-options">
                     {clues[step].options.map((option) => (
