@@ -127,6 +127,7 @@ export default function WeddingInvitation({
   const video = useRef<HTMLVideoElement>(null);
   const reduce = useReducedMotion();
   const [introReady, setIntroReady] = useState(false);
+  const [introFinished, setIntroFinished] = useState(false);
   const [blessed, setBlessed] = useState(false);
 
   useEffect(() => {
@@ -137,6 +138,20 @@ export default function WeddingInvitation({
   useEffect(() => {
     if (reduce) video.current?.pause();
   }, [reduce]);
+
+  const canExplore = introFinished || !!reduce;
+
+  useEffect(() => {
+    if (canExplore) return;
+    const bodyOverflow = document.body.style.overflow;
+    const htmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = bodyOverflow;
+      document.documentElement.style.overflow = htmlOverflow;
+    };
+  }, [canExplore]);
 
   const enter = {
     initial: { opacity: 0, y: 22 },
@@ -162,9 +177,11 @@ export default function WeddingInvitation({
             }}
             onEnded={() => {
               setIntroReady(true);
+              setIntroFinished(true);
             }}
             onError={() => {
               setIntroReady(true);
+              setIntroFinished(true);
             }}
             aria-label="Rose gold gates opening onto a moonlit palace"
           />
@@ -194,7 +211,7 @@ export default function WeddingInvitation({
               <br />
               of their beloved daughter &amp; son
             </p>
-            <a href="#our-celebrations" className="scroll-invite">
+            <a href="#our-celebrations" className="scroll-invite" hidden={!canExplore}>
               Your invitation awaits{" "}
               <span aria-hidden="true">
                 <ArrowDown {...iconProps} size={24} />
@@ -203,6 +220,7 @@ export default function WeddingInvitation({
           </motion.div>
         </section>
 
+        <div hidden={!canExplore}>
         <section className="family-section" id="our-celebrations">
           <FamilyBackground />
           <Flower2 {...iconProps} className="family-ornament" size={30} />
@@ -397,6 +415,7 @@ export default function WeddingInvitation({
             </p>
           </motion.div>
         </footer>
+        </div>
       </div>
       {showWorstCase && (
         <aside className="dev-preview">
