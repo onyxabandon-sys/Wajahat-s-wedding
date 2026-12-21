@@ -4,7 +4,7 @@ The home page opens the original rose gold gate animation directly. The invitati
 
 The existing `/invitation/[slug]` links open this same invitation. There is no template chooser. The opening animation plays automatically and silently. Reduced motion preferences pause the video and remove decorative movement. The date, programme, and countdown are visible directly without any puzzle.
 
-Typography uses Bodoni Moda for display headings and Lora for reading text. The family section has a seamless, muted palace video background derived from the original rose gold film. It pauses outside the viewport, when the tab is hidden, or when reduced motion is enabled.
+Typography uses Pinyon Script for flowing calligraphy on names and main headings, Bodoni Moda for formal display text and the date, and Lora for readable details. The family section has a seamless, muted palace video background derived from the original rose gold film. It pauses outside the viewport, when the tab is hidden, or when reduced motion is enabled.
 
 Interface and decorative icons use Lucide SVGs with consistent stroke widths. Directions, contact calls, decorative details, and the closing dua use consistent icons with accessible control labels.
 
