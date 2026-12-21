@@ -89,27 +89,6 @@ button {
 .film-shade-visible {
   opacity: 1;
 }
-.film-controls {
-  position: absolute;
-  z-index: 3;
-  right: 18px;
-  top: 18px;
-  display: flex;
-  gap: 8px;
-}
-.film-controls button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border: 1px solid #f6dfc54d;
-  border-radius: 30px;
-  padding: 8px 13px;
-  color: #fff1dc;
-  background: #2117117d;
-  font: 11px var(--label);
-  backdrop-filter: blur(10px);
-}
 .film-title {
   position: absolute;
   inset: 110px 26px 30px;
@@ -202,20 +181,6 @@ button {
   z-index: -1;
   background: linear-gradient(180deg, #fff5e6d9, #fbefdfc9 45%, #f7eadad9);
 }
-.background-control {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  position: absolute;
-  bottom: 10px;
-  right: 16px;
-  z-index: 2;
-  padding: 6px 10px;
-  border: 0;
-  background: transparent;
-  color: #6e5141;
-  font: 10px var(--serif);
-}
 .family-ornament {
   display: block;
   color: #b58b70;
@@ -266,93 +231,9 @@ button {
   color: #7a6253;
   margin-top: -12px;
 }
-.date-envelope {
+.event-card-wrap {
   perspective: 1000px;
   margin-top: 32px;
-}
-.puzzle-card {
-  border-radius: 180px 180px 18px 18px;
-  padding: 34px 24px 25px;
-  background: radial-gradient(ellipse at 50% 0, #fff7e9, #f8e9da);
-  box-shadow: 0 16px 40px #79523915;
-}
-.wax-seal {
-  display: grid;
-  place-items: center;
-  width: 68px;
-  height: 68px;
-  margin: 0 auto 17px;
-  border-radius: 50%;
-  color: #f8dbc0;
-  background: radial-gradient(circle at 35% 30%, #bf8b73, #7c4c40);
-  box-shadow:
-    inset 0 0 0 4px #d5a88c55,
-    inset 0 0 0 6px #7f51494d,
-    0 6px 15px #7e514b25;
-  font-size: 33px;
-}
-.clue-progress {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  margin-bottom: 16px;
-}
-.clue-progress span {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #d9c4b1;
-}
-.clue-progress .lit {
-  background: #9b644b;
-}
-.puzzle-card h3 {
-  font: 400 30px var(--serif);
-  margin: 9px 0 12px;
-}
-.clue-text {
-  font-size: 19px;
-  line-height: 1.5;
-  min-height: 86px;
-  max-width: 320px;
-  margin: auto;
-}
-.clue-options {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 19px;
-}
-.clue-options button {
-  border: 1px solid #c6a68d;
-  background: #fff8ed;
-  color: #79513e;
-  border-radius: 30px;
-  padding: 10px 17px;
-  font: 12px var(--label);
-  transition:
-    background 0.2s,
-    transform 0.2s;
-}
-.clue-options button:hover {
-  background: #dfc4ab;
-  transform: translateY(-3px);
-}
-.clue-hint {
-  min-height: 42px;
-  font-size: 15px;
-  line-height: 1.4;
-  margin: 15px 0 5px;
-  color: #80634f;
-}
-.quiet-button {
-  border: 0;
-  background: none;
-  color: #80634f;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  font: 13px var(--serif);
 }
 .event-card {
   position: relative;
@@ -680,14 +561,6 @@ button {
   .couple h3 {
     font-size: 33px;
   }
-  .puzzle-card {
-    padding-left: 17px;
-    padding-right: 17px;
-  }
-  .clue-options button {
-    padding: 10px 12px;
-    font-size: 10px;
-  }
   .event-card {
     padding-left: 18px;
     padding-right: 18px;
@@ -747,7 +620,6 @@ button {
   .venue-section > div,
   .rsvp-section > div,
   .wedding-ending > div,
-  .puzzle-card,
   .event-card {
     opacity: 1 !important;
     transform: none !important;
