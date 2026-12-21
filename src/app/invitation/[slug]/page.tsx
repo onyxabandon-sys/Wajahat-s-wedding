@@ -1,34 +1,39 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getUserBySlug, getAllSlugs } from "../../../data/users";
-import { getTemplate } from "../../../data/templates";
-import Template from "@/components/Template";
+import WeddingInvitation from "@/components/WeddingInvitation";
+import { getAllSlugs, getUserBySlug } from "../../../data/users";
 
 export function generateStaticParams() {
   return getAllSlugs().map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
   const { slug } = await params;
-  const user = getUserBySlug(slug);
-  if (!user) return { title: "Not Found" };
+  if (!getUserBySlug(slug)) return { title: "Invitation not found" };
+
   return {
-    title: `${user.groom.name} & ${user.bride.name} — Wedding Invitation`,
-    description: `Join ${user.groom.name} and ${user.bride.name} for their wedding celebration`,
+    title: "Wedding invitation | The Basharat Ali family",
+    description:
+      "Join the Basharat Ali family for their wedding celebrations in Karachi on Wednesday, 6 January 2027.",
   };
 }
 
-export default async function InvitationPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  const user = getUserBySlug(slug);
+export default async function InvitationPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ data?: string }>;
+}) {
+  const [{ slug }, { data }] = await Promise.all([params, searchParams]);
+  if (!getUserBySlug(slug)) notFound();
 
-  if (!user) {
-    notFound();
-  }
+  const showWorstCase =
+    process.env.NODE_ENV !== "production" && data === "worst";
 
-  const template = getTemplate(user.template);
-  if (!template) {
-    notFound();
-  }
-
-  return <Template data={user} />;
+  return <WeddingInvitation showWorstCase={showWorstCase} />;
 }

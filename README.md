@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+﻿# Rose gold wedding invitation
 
-## Getting Started
+The home page opens the original rose gold gate animation directly. The invitation includes the two family celebrations, a three-clue date reveal, a palace-backed event card with all four programme times, a countdown to 6 January 2027 at 8 PM Pakistan time, a Google Maps preview and directions link, phone contacts, and an interactive closing dua.
 
-First, run the development server:
+The existing `/invitation/[slug]` links open this same invitation. There is no template chooser. Music starts muted and can be enabled with the music control. Reduced motion preferences pause the video and remove decorative movement. Guests can also open the event date without solving the puzzle.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Typography uses Bodoni Moda for display headings and Lora for reading text. The family section has a seamless, muted palace video background derived from the original rose gold film. It pauses outside the viewport, when the tab is hidden, or when reduced motion is enabled, and has a manual pause control.
+
+Interface and decorative icons use Lucide SVGs with consistent stroke widths. Playback controls, directions, contact calls, puzzle seals, and the closing dua use icons with accessible control labels.
+
+## Local development
+
+```sh
+npm ci
+npm run dev -- --hostname 127.0.0.1
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://127.0.0.1:3000. In development, `/?data=worst` previews longer family names. This preview is disabled in production.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```sh
+npm run build
+npm run lint
+```
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The invitation is implemented in `src/components/WeddingInvitation.tsx`, with styles in `src/app/globals.css`. The original video is `public/rose-gold-blush.mp4`; `public/rose-gold-event.png` is a still extracted from that video for the event card and fallback image. Google Maps requires an internet connection; the directions link opens Google Maps separately.

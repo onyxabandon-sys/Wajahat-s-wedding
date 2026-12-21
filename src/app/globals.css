@@ -1,46 +1,755 @@
 @import "tailwindcss";
 
-/* ===== RESET ===== */
-*, *::before, *::after {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root {
+  color-scheme: light;
+  --rose: #945f50;
+  --gold: #cfab82;
+  --ink: #513e35;
+  --paper: #f8efe6;
+  --script: "Bodoni Moda", "Times New Roman", serif;
+  --serif: "Lora", Georgia, serif;
+  --label: "Cinzel", Georgia, serif;
 }
-
+* {
+  box-sizing: border-box;
+}
 html {
-    scroll-behavior: smooth;
+  scroll-behavior: smooth;
 }
-
 body {
-    font-family: 'Cormorant Garamond', serif;
-    background: #FBE9EC;
-    color: #3D0E1A;
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  background: #30251f;
+  color: var(--ink);
+  font-family: var(--serif);
+  -webkit-font-smoothing: antialiased;
 }
-
-/* ===== SCROLLBAR ===== */
-::-webkit-scrollbar {
-    width: 6px;
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
 }
-::-webkit-scrollbar-track {
-    background: transparent;
+button {
+  font: inherit;
+  cursor: pointer;
 }
-::-webkit-scrollbar-thumb {
-    background: hsla(340, 60%, 50%, 0.3);
-    border-radius: 9999px;
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #b98558;
+  outline-offset: 5px;
 }
-::-webkit-scrollbar-thumb:hover {
-    background: hsla(340, 60%, 50%, 0.5);
+a {
+  color: inherit;
 }
-
-/* ===== TEMPLATE DESKTOP CENTERING ===== */
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+button {
+  min-height: 44px;
+}
+.wedding-page {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #71564a, #2e231e 70%);
+  padding: 0 16px;
+}
+.invitation-film {
+  max-width: 520px;
+  margin: auto;
+  background: var(--paper);
+  box-shadow: 0 0 90px #120c0966;
+  overflow: hidden;
+}
+.film-hero {
+  position: relative;
+  height: 100svh;
+  min-height: 700px;
+  max-height: 1000px;
+  background: #362c29 url("/rose-gold-event.png") center/cover;
+}
+.film-hero video {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.film-shade {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(
+    180deg,
+    #2418111a,
+    #1d16158c 30%,
+    #251b198c 75%,
+    #2d211bc9
+  );
+  transition: opacity 1.8s;
+}
+.film-shade-visible {
+  opacity: 1;
+}
+.film-controls {
+  position: absolute;
+  z-index: 3;
+  right: 18px;
+  top: 18px;
+  display: flex;
+  gap: 8px;
+}
+.film-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #f6dfc54d;
+  border-radius: 30px;
+  padding: 8px 13px;
+  color: #fff1dc;
+  background: #2117117d;
+  font: 11px var(--label);
+  backdrop-filter: blur(10px);
+}
+.film-title {
+  position: absolute;
+  inset: 110px 26px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  color: #fff1df;
+  text-shadow: 0 2px 15px #23120b80;
+}
+.arabic {
+  font:
+    25px/1.8 Georgia,
+    serif;
+  margin-bottom: 16px;
+}
+.eyebrow {
+  font: 9px/1.8 var(--label);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #92705a;
+}
+.film-title .eyebrow {
+  color: #ecd1ad;
+  font-size: 8px;
+}
+.film-title h1 {
+  font: 400 31px/1.35 var(--script);
+  margin: 18px 0 23px;
+}
+.film-title h1 em {
+  display: block;
+  font: italic 400 37px/1.3 var(--script);
+  margin-top: 5px;
+  color: #f2cc9f;
+}
+.hero-host {
+  font: 500 16px/1.6 var(--label);
+  letter-spacing: 0.025em;
+}
+.hero-request {
+  font-size: 15px;
+  line-height: 1.85;
+  margin-top: 10px;
+}
+.scroll-invite {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 43px;
+  text-decoration: none;
+  font: 9px var(--label);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #f0d9bd;
+}
+.scroll-invite span {
+  display: flex;
+  justify-content: center;
+  font-size: 26px;
+  animation: scroll-cue 2.4s ease-in-out infinite;
+}
+.family-section,
+.reveal-section,
+.venue-section,
+.rsvp-section {
+  text-align: center;
+  padding: 62px 30px;
+}
+.family-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #f8efe6;
+}
+.family-background,
+.family-background-wash {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.family-background {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center;
+}
+.family-background-wash {
+  z-index: -1;
+  background: linear-gradient(180deg, #fff5e6d9, #fbefdfc9 45%, #f7eadad9);
+}
+.background-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  position: absolute;
+  bottom: 10px;
+  right: 16px;
+  z-index: 2;
+  padding: 6px 10px;
+  border: 0;
+  background: transparent;
+  color: #6e5141;
+  font: 10px var(--serif);
+}
+.family-ornament {
+  display: block;
+  color: #b58b70;
+  margin: 0 auto 18px;
+}
+.script-heading {
+  font: 500 32px/1.35 var(--script);
+  color: var(--rose);
+  margin: 11px 0 26px;
+}
+.couple {
+  padding: 15px 0;
+}
+.couple h3 {
+  font: 500 39px/1.3 var(--script);
+  color: #704631;
+  overflow-wrap: anywhere;
+}
+.parent-name {
+  font: 12px/1.8 var(--label);
+  margin-top: 6px;
+  letter-spacing: 0.04em;
+}
+.union {
+  display: block;
+  font: italic 20px var(--serif);
+  color: #ad896d;
+  margin: 10px 0;
+}
+.between-couples {
+  font: 38px var(--script);
+  color: #be9977;
+  margin: 2px 0;
+}
+.family-message {
+  font: italic 15px/1.9 var(--serif);
+  margin-top: 25px;
+  color: #7f6959;
+}
+.reveal-section {
+  background: #efe0d2;
+  padding-top: 54px;
+  padding-bottom: 60px;
+}
+.section-intro {
+  font-size: 18px;
+  line-height: 1.5;
+  color: #7a6253;
+  margin-top: -12px;
+}
+.date-envelope {
+  perspective: 1000px;
+  margin-top: 32px;
+}
+.puzzle-card {
+  border-radius: 180px 180px 18px 18px;
+  padding: 34px 24px 25px;
+  background: radial-gradient(ellipse at 50% 0, #fff7e9, #f8e9da);
+  box-shadow: 0 16px 40px #79523915;
+}
+.wax-seal {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 17px;
+  border-radius: 50%;
+  color: #f8dbc0;
+  background: radial-gradient(circle at 35% 30%, #bf8b73, #7c4c40);
+  box-shadow:
+    inset 0 0 0 4px #d5a88c55,
+    inset 0 0 0 6px #7f51494d,
+    0 6px 15px #7e514b25;
+  font-size: 33px;
+}
+.clue-progress {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.clue-progress span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #d9c4b1;
+}
+.clue-progress .lit {
+  background: #9b644b;
+}
+.puzzle-card h3 {
+  font: 400 30px var(--serif);
+  margin: 9px 0 12px;
+}
+.clue-text {
+  font-size: 19px;
+  line-height: 1.5;
+  min-height: 86px;
+  max-width: 320px;
+  margin: auto;
+}
+.clue-options {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 19px;
+}
+.clue-options button {
+  border: 1px solid #c6a68d;
+  background: #fff8ed;
+  color: #79513e;
+  border-radius: 30px;
+  padding: 10px 17px;
+  font: 12px var(--label);
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.clue-options button:hover {
+  background: #dfc4ab;
+  transform: translateY(-3px);
+}
+.clue-hint {
+  min-height: 42px;
+  font-size: 15px;
+  line-height: 1.4;
+  margin: 15px 0 5px;
+  color: #80634f;
+}
+.quiet-button {
+  border: 0;
+  background: none;
+  color: #80634f;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font: 13px var(--serif);
+}
+.event-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 190px 190px 20px 20px;
+  min-height: 650px;
+  padding: 67px 25px 32px;
+  color: #fff0dc;
+  background: #4a302c url("/rose-gold-event.png") center/cover;
+  box-shadow: 0 18px 35px #4b2e322e;
+  transform-origin: left center;
+}
+.event-card:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #30201f70, #352321b3 30%, #301c1dcc);
+  z-index: -1;
+}
+.event-card .eyebrow {
+  color: #e5c5a0;
+  font-size: 8px;
+}
+.event-card h3 {
+  font: italic 35px/1.3 var(--script);
+  margin: 18px 0 20px;
+}
+.event-date {
+  display: grid;
+  justify-items: center;
+}
+.event-date span {
+  font: 12px var(--label);
+  letter-spacing: 0.19em;
+}
+.event-date strong {
+  font: 400 112px/1.1 var(--serif);
+  color: #f3d3aa;
+}
+.event-location {
+  font-size: 18px;
+  margin: 22px 0 28px;
+}
+.event-program {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 23px 13px;
+  text-align: center;
+}
+.event-program span {
+  font-size: 17px;
+}
+.event-program p {
+  font: 20px var(--label);
+  margin-top: 4px;
+  color: #f1d1aa;
+  font-variant-numeric: tabular-nums;
+}
+.event-program small {
+  font-size: 10px;
+}
+.event-card-note {
+  font: 8px/1.7 var(--label);
+  letter-spacing: 0.12em;
+  margin-top: 35px;
+  color: #e9cba9;
+}
+.venue-section {
+  background: #faf3e9;
+}
+.venue-title {
+  font: 19px var(--label);
+  margin: 0 0 12px;
+}
+.venue-section address {
+  font: 17px/1.6 var(--serif);
+  max-width: 350px;
+  margin: auto;
+  color: #806a58;
+}
+.map-card {
+  margin-top: 27px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #e6ddca;
+  padding-bottom: 17px;
+}
+.map-card iframe {
+  display: block;
+  width: 100%;
+  height: 225px;
+  border: 0;
+  margin-bottom: 17px;
+}
+.primary-button {
+  display: inline-flex;
+  gap: 21px;
+  align-items: center;
+  justify-content: center;
+  min-height: 47px;
+  padding: 12px 22px;
+  border-radius: 30px;
+  background: #885a46;
+  color: #fff7e9;
+  text-decoration: none;
+  font: 10px var(--label);
+  letter-spacing: 0.07em;
+}
+.primary-button:hover {
+  background: #694332;
+}
+.rsvp-section {
+  background: #f2e6d9;
+}
+.rsvp-family {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #78604f;
+}
+.contact-cards {
+  display: grid;
+  gap: 12px;
+  margin-top: 25px;
+}
+.contact-cards a {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  text-align: left;
+  border-radius: 14px;
+  background: #fcf5eb;
+  padding: 20px;
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+.contact-cards a:hover {
+  transform: translateY(-3px);
+}
+.phone-icon {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  background: #eee0ce;
+  color: #986a50;
+  flex-shrink: 0;
+}
+.contact-cards a > span:last-child {
+  font: 12px var(--label);
+  overflow-wrap: anywhere;
+}
+.contact-cards strong {
+  display: block;
+  font: 24px/1.5 var(--serif);
+  font-variant-numeric: tabular-nums;
+}
+.contact-cards small {
+  display: block;
+  font: 12px var(--serif);
+  color: #846d5b;
+}
+.wedding-ending {
+  position: relative;
+  text-align: center;
+  background:
+    linear-gradient(#291e22af, #21171bee),
+    url("/rose-gold-event.png") center/cover;
+  padding: 65px 24px 47px;
+  color: #f6e3ca;
+}
+.ending-moon {
+  color: #d4b08b;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.wedding-ending .eyebrow {
+  color: #c8a98b;
+  font-size: 8px;
+}
+.wedding-ending h2 {
+  font: 400 38px/1.15 var(--serif);
+  margin: 22px 0;
+}
+.wedding-ending h2 em {
+  font: italic 48px/1.3 var(--script);
+  color: #edc8a1;
+}
+.wedding-ending p:not(.eyebrow) {
+  font-size: 18px;
+  line-height: 1.6;
+}
+.blessing-moment {
+  position: relative;
+  margin: 26px 0 10px;
+}
+.blessing-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid #d9b78c88;
+  border-radius: 30px;
+  background: #d0a47712;
+  color: #f3d4ad;
+  padding: 12px 24px;
+  font: 15px var(--serif);
+}
+.wedding-ending .blessing-response {
+  font-size: 14px !important;
+  color: #d3b89c;
+  min-height: 45px;
+}
+.wedding-ending .ending-signature {
+  font: italic 23px/1.6 var(--script) !important;
+  margin-top: 32px;
+  color: #e3bf9b;
+}
+.blessing-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+.blessing-stars span {
+  position: absolute;
+  color: #e5b780;
+  animation: blessing-burst 1.6s ease-out both;
+  transform: rotate(calc(var(--i) * 45deg));
+}
+.dev-preview {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  gap: 15px;
+  padding: 8px 15px;
+  border-radius: 20px;
+  background: #fff;
+  font: 12px Arial;
+  color: #333;
+}
+.dev-preview a[aria-current] {
+  font-weight: bold;
+}
+@keyframes blessing-burst {
+  from {
+    opacity: 1;
+    transform: rotate(calc(var(--i) * 45deg)) translateY(-10px);
+  }
+  to {
+    opacity: 0;
+    transform: rotate(calc(var(--i) * 45deg)) translateY(-115px);
+  }
+}
+@keyframes scroll-cue {
+  50% {
+    transform: translateY(7px);
+  }
+}
 @media (min-width: 768px) {
-  .generic-invitation {
-    max-width: 480px;
-    margin-left: auto;
-    margin-right: auto;
-    box-shadow: 0 0 80px rgba(0,0,0,0.2);
+  .wedding-page {
+    padding: 28px 16px;
+  }
+  .invitation-film {
+    border-radius: 8px;
+  }
+  .film-hero {
+    height: 850px;
+  }
+}
+@media (max-width: 560px) {
+  .wedding-page {
+    padding: 0;
+  }
+  .invitation-film {
+    width: 100%;
+  }
+  .film-hero {
+    min-height: 690px;
+  }
+  .family-section,
+  .reveal-section,
+  .venue-section,
+  .rsvp-section {
+    padding-left: 25px;
+    padding-right: 25px;
+  }
+  .script-heading {
+    font-size: 30px;
+  }
+}
+@media (max-width: 360px) {
+  .film-title {
+    left: 20px;
+    right: 20px;
+  }
+  .film-title h1 {
+    font-size: 28px;
+  }
+  .film-title h1 em {
+    font-size: 32px;
+  }
+  .hero-host {
+    font-size: 14px;
+  }
+  .hero-request {
+    font-size: 14px;
+  }
+  .family-section,
+  .reveal-section,
+  .venue-section,
+  .rsvp-section {
+    padding-left: 19px;
+    padding-right: 19px;
+  }
+  .script-heading {
+    font-size: 27px;
+  }
+  .couple h3 {
+    font-size: 33px;
+  }
+  .puzzle-card {
+    padding-left: 17px;
+    padding-right: 17px;
+  }
+  .clue-options button {
+    padding: 10px 12px;
+    font-size: 10px;
+  }
+  .event-card {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .event-program span {
+    font-size: 15px;
+  }
+  .contact-cards a {
+    padding: 16px;
+    gap: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .film-title,
+  .film-shade {
+    opacity: 1 !important;
+  }
+}
+
+.countdown-wrap {
+  margin-top: 32px;
+}
+.celebration-countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 15px;
+}
+.celebration-countdown strong {
+  display: block;
+  font: 34px var(--serif);
+  color: #8b5e49;
+  font-variant-numeric: tabular-nums;
+}
+.celebration-countdown span {
+  font: 8px var(--label);
+  letter-spacing: 0.07em;
+  color: #7c624f;
+}
+.countdown-caption {
+  margin-top: 14px;
+  font-size: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .family-section > div,
+  .reveal-section > div,
+  .venue-section > div,
+  .rsvp-section > div,
+  .wedding-ending > div,
+  .puzzle-card,
+  .event-card {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
